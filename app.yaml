@@ -1,4 +1,6 @@
+
 annotations:
+
   anybuild.run/config:
     composer_build_script: post-update-cmd
     composer_enable: true
@@ -28,6 +30,9 @@ jobs:
         cli_args:
           - -lc
           - "php /app/artisan migrate --force && php /app/artisan db:seed --force"
+
+
+
 
 kind: wasmer.io/App.v0
 name: sikadasa
