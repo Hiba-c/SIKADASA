@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 
-=======
->>>>>>> aa4c5d8 (konfigurasi)
-annotations:
   anybuild.run/config:
     composer_build_script: post-update-cmd
     composer_enable: true
