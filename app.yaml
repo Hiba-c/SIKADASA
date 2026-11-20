@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> aa4c5d8 (konfigurasi)
 annotations:
   anybuild.run/config:
     composer_build_script: post-update-cmd
@@ -21,15 +24,15 @@ enable_email: true
 env:
   PHPIX_PHP_THREADS: '4'
 jobs:
-  - name: migrate-database
+  - name: initialize-database
     trigger: post-deployment
     action:
       execute:
-        command: php
+        command: bash
         cli_args:
-          - /app/artisan
-          - migrate
-          - --force
+          - -lc
+          - "php /app/artisan migrate --force && php /app/artisan db:seed --force"
+
 
 kind: wasmer.io/App.v0
 name: sikadasa

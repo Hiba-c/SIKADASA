@@ -16,7 +16,11 @@ use App\Http\Controllers\SavingsPayoutController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login');
+Route::get('/', function () {
+    return auth()->check()
+        ? redirect()->route('dashboard')
+        : view('welcome');
+});
 
 require __DIR__.'/auth.php';
 
