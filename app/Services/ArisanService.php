@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class ArisanService
+
 {
     public function __construct(
         private readonly SequenceService $sequences,

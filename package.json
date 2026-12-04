@@ -4,7 +4,10 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit",
+        "test:catalog": "npx playwright test",
+        "test:percy": "npx percy exec -- npx playwright test -c playwright.percy.config.ts",
+        "test:percy:local": "PERCY_TOKEN=$PERCY_TOKEN npx playwright test -c playwright.percy.config.ts"
     },
     "dependencies": {
         "@inertiajs/react": "^3.10.0",
@@ -16,6 +19,9 @@
         "ziggy-js": "^2.6.0"
     },
     "devDependencies": {
+        "@percy/cli": "^1.31.9",
+        "@percy/playwright": "^1.1.2",
+        "@playwright/test": "^1.65.1",
         "@tailwindcss/vite": "^4.0.0",
         "@types/react": "^19.0.0",
         "@types/react-dom": "^19.0.0",
@@ -26,5 +32,8 @@
         "tailwindcss": "^4.0.0",
         "typescript": "^5.7.2",
         "vite": "^6.0.11"
+    },
+    "allowScripts": {
+        "@percy/core@1.31.9": true
     }
 }

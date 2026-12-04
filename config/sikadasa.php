@@ -84,7 +84,7 @@ return [
     */
 
     'backup' => [
-        'path' => storage_path('app/private/backups'),
+        'path' => env('SIKADASA_BACKUP_PATH', storage_path('app/private/backups')),
         'retention_days' => 30,
         'mysqldump_binary' => env('SIKADASA_MYSQLDUMP_BINARY', 'mysqldump'),
         'mysql_binary' => env('SIKADASA_MYSQL_BINARY', 'mysql'),

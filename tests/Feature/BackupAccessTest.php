@@ -68,6 +68,19 @@ class BackupAccessTest extends TestCase
         $this->actingAs($bendahara)->post('/backups')->assertForbidden();
     }
 
+    public function test_bendahara_cannot_download_or_restore_a_backup(): void
+    {
+        $bendahara = User::factory()->create(['role' => UserRole::Bendahara]);
+
+        $this->actingAs($bendahara)
+            ->get('/backups/sikadasa-daily-20261101-190000.zip/download')
+            ->assertForbidden();
+        $this->post('/backups/restore', [
+            'backup' => 'sikadasa-daily-20261101-190000.zip',
+            'confirmation' => 'PULIHKAN',
+        ])->assertForbidden();
+    }
+
     public function test_backup_errors_return_to_the_page_with_a_clear_message(): void
     {
         $ketua = User::factory()->create(['role' => UserRole::Ketua]);

@@ -25,3 +25,11 @@ yarn-error.log
 nikto/
 
 nikto/
+/playwright/.auth/
+/tests/e2e/playwright/.auth/
+/database/playwright.sqlite
+/database/playwright-backups/
+/database/playwright-backups-mysql/
+/test-results-backup/
+/playwright-backup-report/
+/debug.log
